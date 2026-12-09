@@ -1,0 +1,14 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>AI Document Assistant</title>
+<style>body{font:17px Georgia,serif;max-width:44rem;margin:2rem auto;padding:0 1rem;color:#14365c}input,textarea,select,button{font:inherit;padding:.5rem;margin:.25rem 0}input,textarea{width:100%;box-sizing:border-box}blockquote{border-left:4px solid #d9a400;margin:1rem 0;padding-left:1rem}</style>
+<h1>AI Document Assistant</h1>
+<h2>Add a document</h2><input id="name" placeholder="Document name"><textarea id="text" rows="5" placeholder="Paste permitted text"></textarea><button id="add">Add document</button><p id="docs"></p>
+<h2>Ask a question</h2><input id="q" placeholder="How many times may I retake an exam?"><select id="s"><option>hybrid</option><option>vector</option><option>keyword</option></select> <button id="ask">Ask</button>
+<p id="out" aria-live="polite"></p><div id="src"></div>
+<script>
+const $=i=>document.getElementById(i);
+async function api(u,b){const r=await fetch(u,b&&{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(b)});const d=await r.json();if(!r.ok)throw Error(d.error);return d}
+async function list(){$('docs').textContent='Stored: '+(await api('/api/documents')).map(d=>d.name+' ('+d.chunks+' chunks)').join(', ')}
+$('add').onclick=async()=>{try{await api('/api/documents',{name:$('name').value,text:$('text').value});await list()}catch(e){$('docs').textContent=e.message}};
+$('ask').onclick=async()=>{$('out').textContent='Searching…';$('src').replaceChildren();try{const d=await api('/api/ask',{question:$('q').value,strategy:$('s').value});$('out').textContent=d.answer;for(const x of d.sources){const e=document.createElement('blockquote');e.textContent=`[${x.id}] ${x.source}, chunk ${x.chunk}: ${x.text}`;$('src').append(e)}}catch(e){$('out').textContent=e.message}};
+list();
+</script></html>

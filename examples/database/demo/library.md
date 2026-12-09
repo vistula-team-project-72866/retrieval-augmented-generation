@@ -1,0 +1,1 @@
+Demo library rules (invented). Students may borrow up to five books at once. The loan period is thirty days. A loan can be extended once if no other reader has reserved the book. The late fee is one zloty per book per day. Reference books cannot be taken home. The reading room is open from eight in the morning until eight in the evening.

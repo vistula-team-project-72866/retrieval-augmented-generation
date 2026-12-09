@@ -1,0 +1,1 @@
+Demo exam rules (invented). A student may retake a failed exam twice. The first retake takes place in February. The second retake requires written consent from the dean. A student who is absent without a documented reason receives a failing grade. Medical certificates must be delivered within seven days of the missed exam. Exam results are published within ten working days.
