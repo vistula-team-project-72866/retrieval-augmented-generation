@@ -8,7 +8,7 @@
 - **Mykhailo Kozlov, 76034** ([GitHub](https://github.com/vistula-team-project-76034-lab)): researched the topic and wrote an extended presentation script; prepared an extended version of the presentation (52 slides: pipeline, pgvector data model, hybrid search and reranking, security, evaluation metrics, worked examples) with a narrated video version; wrote the repository README.
 
 ## Links
-- GitHub repository: [URL]
+- GitHub repository: https://github.com/vistula-team-project-72866/retrieval-augmented-generation.git
 - YouTube recording: https://youtu.be/UwjPENHb6rY
 - PowerPoint: [presentation.pptx](presentation.pptx)
 - PDF: [presentation.pdf](presentation.pdf)
